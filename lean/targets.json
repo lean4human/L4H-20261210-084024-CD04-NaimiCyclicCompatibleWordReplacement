@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084024-CD04-NaimiCyclicCompatibleWordReplacement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a finite alphabet and let $n\\ge 3$. Consider an indexed sequence of words $p_0,\\ldots,p_{n-1}$ of a common length $m\\ge 0$ over $A$. Indices on the patterns are taken modulo $n$, so $p_n=p_0$. For $i,j\\in\\{0,\\ldots,n-1\\}$ define the directed border-length set\n\n$$\nB_{ij}=\\{k\\in\\{0,\\ldots,m\\}:\\operatorname{suf}_k(p_i)=\\operatorname{pre}_k(p_j)\\},\n$$\n\nwhere $\\operatorname{suf}_k$ and $\\operatorname{pre}_k$ denote the suffix and prefix of length $k$. Suppose each consecutive pair is compatible, meaning that for every $i$,\n\n$$\nB_{ii}=B_{i+1,i+1},\\qquad B_{i,i+1}=B_{i+1,i}.\n$$\n\nDoes it follow that for every nonnegative integer $L$ there exists a bijection $\\Phi_L:A^L\\to A^L$ such that for every host word $w\\in A^L$, every pattern index $i$ and every starting position $s\\ge 0$,\n\n$$\np_i\\text{ occurs in }w\\text{ at }s\\quad\\Longleftrightarrow\\quad p_{i+1}\\text{ occurs in }\\Phi_L(w)\\text{ at }s?\n$$\n\nAn occurrence at $s$ means $m>0$, $s+m\\le L$ and $w_{s+t}=(p_i)_t$ for all integers $0\\le t<m$, with positions numbered from zero. Thus the occurrence records are rotated exactly, preserving absences as well as presences.",
+          "title": "Naimi’s cyclic replacement question for consecutively compatible words",
+          "value": "The question asks whether the compatibility condition underlying two-pattern swaps suffices for an exact positional rotation of three or more word patterns. A resolution determines whether the pairwise adjacent border data enforce the required occurrence symmetry."
+        },
+        "zh": {
+          "statement": "设 $A$ 是有限字母表，$n\\ge 3$。取带标号的词序列 $p_0,\\ldots,p_{n-1}$，其中各词均为 $A$ 上长度为 $m\\ge 0$ 的词。模式词下标按模 $n$ 计算，因此 $p_n=p_0$。对 $i,j\\in\\{0,\\ldots,n-1\\}$，定义有向边界长度集合\n\n$$\nB_{ij}=\\{k\\in\\{0,\\ldots,m\\}:\\operatorname{suf}_k(p_i)=\\operatorname{pre}_k(p_j)\\},\n$$\n\n其中 $\\operatorname{suf}_k$ 与 $\\operatorname{pre}_k$ 分别表示长度为 $k$ 的后缀和前缀。假定每一对相邻词均相容，即对每个 $i$，\n\n$$\nB_{ii}=B_{i+1,i+1},\\qquad B_{i,i+1}=B_{i+1,i}.\n$$\n\n是否由此推出，对每个非负整数 $L$，存在双射 $\\Phi_L:A^L\\to A^L$，使得对任意宿主词 $w\\in A^L$、任意模式词下标 $i$ 及任意起始位置 $s\\ge 0$，\n\n$$\np_i\\text{ 在 }w\\text{ 的位置 }s\\text{ 出现}\\quad\\Longleftrightarrow\\quad p_{i+1}\\text{ 在 }\\Phi_L(w)\\text{ 的位置 }s\\text{ 出现}?\n$$\n\n这里的出现是指 $m>0$、$s+m\\le L$，且对所有整数 $0\\le t<m$ 均有 $w_{s+t}=(p_i)_t$。位置从零开始编号。双射须恰好循环替换各标号的出现记录，同时保留原来不存在相应模式词的各个位置。",
+          "title": "Naimi 关于相邻相容词的循环替换问题",
+          "value": "本题询问双模式词交换的相容条件能否推广到三个以上模式词的精确同位置循环替换。解答将判定相邻词对的边界信息能否保证所需的出现记录对称性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ramin Naimi"
+        ],
+        "locator": "§8, p. 33, opening paragraph, the question using compatible consecutive pairs. §2.1, p. 2, defines words, borders, compatibility and occurrences. §2.3, p. 5, defines an exact same-position swap.",
+        "path": "README.md",
+        "prior_credit": "Naimi poses this question in §8 of the fixed paper version. TrureTuring’s NaimiCyclicWordReplacement.result at the cited commit gives a complete refutation of the consecutive-pair proposal.",
+        "revision": "8a2f3b1c7e1102af8366e2124ef5f9c37229f9d5",
+        "sha256": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2"
+      },
+      "state": "preparing",
+      "target_digest": "b9523f7805f4b3a22c4d5aa9dffa0027b1134c0e378ca2955e2b17b1d4091c13"
+    }
+  }
 }
