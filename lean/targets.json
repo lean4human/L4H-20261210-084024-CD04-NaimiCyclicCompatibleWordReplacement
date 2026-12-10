@@ -24,6 +24,30 @@
           "value": "本题询问双模式词交换的相容条件能否推广到三个以上模式词的精确同位置循环替换。解答将判定相邻词对的边界信息能否保证所需的出现记录对称性。"
         }
       },
+      "review": {
+        "boundary_cases": "Border lengths include zero and the full pattern length. The last label maps to zero. Empty patterns have no positional occurrences, and empty hosts and out-of-bounds starts follow the same rule.",
+        "correspondence": {
+          "conclusion": "For each length there is one bijection of its host space that advances every pattern label at precisely its original starts and preserves absence.",
+          "correspondence": "The Lean declarations nextIndex, borderLength, adjacentCompatible and occursAt give the displayed formula semantics, and the final quantifier order fixes one equivalence for each length.",
+          "definitions": "Finite words use finite coordinate sets. Directed borders are suffix-to-prefix matches. Similarity and border commutation are equality of the respective length sets.",
+          "hypotheses": "There are at least three labels, every cyclic neighbor pair is compatible and all labels share a common pattern length determined by equal self-border maxima.",
+          "reviewer": "site-review-gIRCZz0iHxRWTArL1iG0FUTJ-Cyj7_TNeCw-_QQeFL0",
+          "scope": "The positive target is the consecutive-pair question of §8 in the cited version, with general finite linear hosts and no distinctness requirement on the labels’ words.",
+          "source_statement": "The opening paragraph of §8 asks whether consecutive compatible pairs suffice for a cyclic exact replacement in every finite linear host. Section 2.3 gives the exact positional convention."
+        },
+        "dependencies": "The definitions use Mathlib finite indices, ordered lists and equivalences. The paper anchors are §§2.1, 2.3 and 8. The fixed upstream theorem is separate evidence for the negation.",
+        "domains": "Fin a represents finite alphabets, Fin n represents the cyclic labels, Fin m represents pattern positions and Fin L represents host positions. Starts range over natural numbers.",
+        "evidence": {
+          "audit_sha256": "cdd49541cfdcb5560fd66b00c96d160b625996ff99f094376aa1daedd087635a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "339a5c7ee459267bc620ca90c243d41e340507dd15f28874d933c32cee728658"
+        },
+        "nonvacuity": "The registered upstream refutation provides four patterns of length three over a three-letter alphabet satisfying all cyclic edge conditions and two legal overlapping starts in a length-four host.",
+        "preparer": "site-publication-8a2f3b1c7e1102af8366e2124ef5f9c37229f9d5",
+        "reviewer": "site-review-gIRCZz0iHxRWTArL1iG0FUTJ-Cyj7_TNeCw-_QQeFL0",
+        "source_sha256": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2",
+        "target_digest": "b9523f7805f4b3a22c4d5aa9dffa0027b1134c0e378ca2955e2b17b1d4091c13"
+      },
       "source": {
         "authors": [
           "Ramin Naimi"
@@ -34,7 +58,7 @@
         "revision": "8a2f3b1c7e1102af8366e2124ef5f9c37229f9d5",
         "sha256": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9523f7805f4b3a22c4d5aa9dffa0027b1134c0e378ca2955e2b17b1d4091c13"
     }
   }
