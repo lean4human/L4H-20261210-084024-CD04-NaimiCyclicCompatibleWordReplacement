@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated patterns are admissible because labels are indices. For length zero the empty pattern is available even over Fin 0.",
+      "clause": "finite-indexed-pattern-cycle",
+      "conclusion": "The universal claim applies to the whole labeled family, including the edge from the final label back to label zero.",
+      "definitions": "A finite alphabet is represented up to relabeling by Fin a, and a length-m pattern is a function from Fin m to Fin a.",
+      "dependencies": "Fin supplies finite alphabets and label indices. nextIndex computes the successor by remainder modulo n for each index.",
+      "hypotheses": "The lower bound on the label count is three. Traveling around the cycle propagates equality of the maximum self-border length.",
+      "nonvacuity": "The registered refutation instantiates the general type with a = 3, n = 4 and m = 3, which satisfies the count bound.",
+      "quantifiers": "The alphabet size, label count, common length and indexed family all vary universally before any host length is chosen.",
+      "scope_and_credit": "Naimi introduces the finite-word domain in §2.1 and asks for the cyclic extension with at least three labels in §8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty border contributes length zero. Length m contributes exactly when the two pattern words agree.",
+      "clause": "directed-border-length",
+      "conclusion": "Equality of the suffix and prefix decides exactly when k belongs to the directed set B_ij as defined in the manuscript.",
+      "definitions": "Dropping m minus k letters takes the suffix of the first word. Taking k letters gives the prefix of the second word.",
+      "dependencies": "List.ofFn enumerates Fin m in order, and the imported list operations implement the source prefix and suffix definitions.",
+      "hypotheses": "Equal common word lengths make both lists have length k throughout the entire finite index range for border membership.",
+      "nonvacuity": "The defined sets always contain zero, and the full length appears in each self-border set of every admissible family.",
+      "quantifiers": "For each ordered pair of labels the border predicate is evaluated separately at each k in Fin (m + 1).",
+      "scope_and_credit": "The suffix-to-prefix orientation comes from Naimi’s §2.1 definition of a pq-border and is kept for every ordered pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo indexing applies the conditions to the closing edge. Equal patterns satisfy both equalities for their shared edge.",
+      "clause": "adjacent-compatibility",
+      "conclusion": "The conjunction of membership biconditionals is equivalent to the two entire set equalities displayed in the manuscript.",
+      "definitions": "Similarity is equality of the two self-border sets. Border commutation is equality of the two opposed directed sets.",
+      "dependencies": "The pointwise comparisons reuse borderLength and nextIndex and require no geometric or circular structure on host words.",
+      "hypotheses": "Both clauses apply to each consecutive pair, including the closing pair through nextIndex. This is the §8 premise.",
+      "nonvacuity": "The declared refutation records self-border sets {0,3} and directed adjacent sets {0} in both directions on all four edges.",
+      "quantifiers": "The compatibility formula is required for every pattern index i and both membership equivalences hold for every k.",
+      "scope_and_credit": "The two equalities are the consecutive-pair proposal in Naimi §8. The forward-edge proposal appears separately later in that paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 0 or s + m > L the occurrence proposition is false on both hosts. At s + m = L the window is allowed.",
+      "clause": "nonempty-positional-occurrence",
+      "conclusion": "The equation at every offset implements equality of the exact subword even when another occurrence overlaps it.",
+      "definitions": "An occurrence is equality on the contiguous length-m subword. Zero-based start s corresponds to printed position s + 1.",
+      "dependencies": "The witness bound and Fin m bound justify access to the host letter at start plus the offset in Lean.",
+      "hypotheses": "Positivity and the end bound are parts of occursAt, so they are evaluated on either host without a separate global hypothesis.",
+      "nonvacuity": "The upstream host 0021 has genuine length-three occurrences at starts zero and one, both within the specified bounds.",
+      "quantifiers": "The start is a natural number and every letter offset in Fin m is checked after requiring the whole interval to fit.",
+      "scope_and_credit": "Naimi’s §2.1 defines a position through a nonempty linear subword, and §2.3 compares swaps at the same position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty host length gives a singleton function space. If Fin a is empty and L is positive the host space is empty.",
+      "clause": "bijection-at-each-length",
+      "conclusion": "Lengthwise equivalences are precisely the fibers of a length-preserving bijection on finite words, by disjoint union.",
+      "definitions": "The host set A^L is represented by Fin L to Fin a, and the Lean equivalence type supplies a bijection on that set.",
+      "dependencies": "The fibers use finite function spaces of the same type as domain and codomain, so preservation of length is built in.",
+      "hypotheses": "The alphabet and the compatible pattern cycle stay fixed while L ranges over all nonnegative integers.",
+      "nonvacuity": "The antecedent admits the recorded cycle at L = 4 over three letters, where the host space contains 0021.",
+      "quantifiers": "For every L choose one equivalence before quantifying over the hosts, pattern labels and starts for that length.",
+      "scope_and_credit": "Naimi asks for bijective replacement in any given word in §8 and uses equal host lengths for the positional swaps of §2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All labels are covered since the successor is a cycle. Inadmissible starts make both sides false, including in empty hosts.",
+      "clause": "exact-successor-occurrences",
+      "conclusion": "The forward implication sends each occurrence to its successor. The reverse implication excludes extra output occurrences.",
+      "definitions": "The input test uses label i and the output test uses nextIndex i at the same start, making the rotation direction explicit.",
+      "dependencies": "The equality test is provided by occursAt, the cyclic successor by nextIndex and the output host by application of Φ.",
+      "hypotheses": "The two occurrence tests use the same pattern length and host length, with each nonempty contiguous interval checked internally.",
+      "nonvacuity": "The registered witness forces conflicting output letters already from the forward implication at two valid, overlapping starts.",
+      "quantifiers": "The occurrence test holds for all hosts, labels and natural-number starts under the one chosen equivalence for L.",
+      "scope_and_credit": "Naimi supplies the question and original swap convention. The complete refutation of this positive target is by TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "339a5c7ee459267bc620ca90c243d41e340507dd15f28874d933c32cee728658",
+  "repository": "lean4human/L4H-20261210-084024-CD04-NaimiCyclicCompatibleWordReplacement",
+  "reviewer_operation": "site-review-gIRCZz0iHxRWTArL1iG0FUTJ-Cyj7_TNeCw-_QQeFL0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered clauses account for the complete consecutive-pair question in the opening paragraph of §8, from the indexed cycle and pair compatibility to the bijective exact successor replacement. The word, border and position definitions are those of §2.1, and §2.3 together with the introduction supplies the equal-length and same-position convention. The finite alphabet, shared pattern length, empty-word behavior and cyclic closing edge are explicit in the definitions and boundary cases. TrureTuring’s refutation answers this precise positive target.",
+  "source_digest": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2",
+  "target_id": "proposition"
+}

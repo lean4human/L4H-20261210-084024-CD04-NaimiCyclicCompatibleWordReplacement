@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a finite alphabet and let $n\\ge 3$. Consider an indexed sequence of words $p_0,\\ldots,p_{n-1}$ of a common length $m\\ge 0$ over $A$. Indices on the patterns are taken modulo $n$, so $p_n=p_0$.",
+      "id": "finite-indexed-pattern-cycle",
+      "lean_fragment": "∀ (a n m : Nat), 3 ≤ n → ∀ p : Fin n → Fin m → Fin a, adjacentCompatible p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nB_{ij}=\\{k\\in\\{0,\\ldots,m\\}:\\operatorname{suf}_k(p_i)=\\operatorname{pre}_k(p_j)\\},\n$$",
+      "id": "directed-border-length",
+      "lean_fragment": "private def borderLength {a m : Nat} (p q : Fin m → Fin a) (k : Fin (m + 1)) : Prop :=\n  (List.ofFn p).drop (m - k.val) = (List.ofFn q).take k.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nB_{ii}=B_{i+1,i+1},\\qquad B_{i,i+1}=B_{i+1,i}.\n$$",
+      "id": "adjacent-compatibility",
+      "lean_fragment": "private def adjacentCompatible {a n m : Nat} (p : Fin n → Fin m → Fin a) : Prop :=\n  ∀ (i : Fin n) (k : Fin (m + 1)),\n    (borderLength (p i) (p i) k ↔ borderLength (p (nextIndex i)) (p (nextIndex i)) k) ∧\n    (borderLength (p i) (p (nextIndex i)) k ↔ borderLength (p (nextIndex i)) (p i) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence at $s$ means $m>0$, $s+m\\le L$ and $w_{s+t}=(p_i)_t$ for all integers $0\\le t<m$, with positions numbered from zero.",
+      "id": "nonempty-positional-occurrence",
+      "lean_fragment": "private def occursAt {a m L : Nat} (w : Fin L → Fin a) (p : Fin m → Fin a)\n    (start : Nat) : Prop :=\n  0 < m ∧ ∃ bound : start + m ≤ L, ∀ j : Fin m,\n    w ⟨start + j.val, Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt start) bound⟩ = p j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does it follow that for every nonnegative integer $L$ there exists a bijection $\\Phi_L:A^L\\to A^L$ such that for every host word $w\\in A^L$, every pattern index $i$ and every starting position $s\\ge 0$,",
+      "id": "bijection-at-each-length",
+      "lean_fragment": "    ∀ L : Nat, ∃ Φ : (Fin L → Fin a) ≃ (Fin L → Fin a),\n      ∀ (w : Fin L → Fin a) (i : Fin n) (start : Nat),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_i\\text{ occurs in }w\\text{ at }s\\quad\\Longleftrightarrow\\quad p_{i+1}\\text{ occurs in }\\Phi_L(w)\\text{ at }s?\n$$",
+      "id": "exact-successor-occurrences",
+      "lean_fragment": "occursAt w (p i) start ↔ occursAt (Φ w) (p (nextIndex i)) start",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a2f3b1c7e1102af8366e2124ef5f9c37229f9d5",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a length-preserving bijection whose action advances every pattern label at its original starts, with the reverse implication enforcing the absence of extra occurrences.",
+      "credit": "Ramin Naimi poses the question in §8 of Swapping Compatible Words, arXiv:2610.31967v2. TrureTuring’s fixed declaration NaimiCyclicWordReplacement.result supplies a complete refutation.",
+      "motivation": "A two-pattern swap can preserve every exact occurrence position under suitable border conditions. Naimi asks if compatible neighboring pairs suffice for an entire cyclic family.",
+      "statement": "Let $A$ be a finite alphabet and let $n\\ge 3$. Consider an indexed sequence of words $p_0,\\ldots,p_{n-1}$ of a common length $m\\ge 0$ over $A$. Indices on the patterns are taken modulo $n$, so $p_n=p_0$. For $i,j\\in\\{0,\\ldots,n-1\\}$ define the directed border-length set\n\n$$\nB_{ij}=\\{k\\in\\{0,\\ldots,m\\}:\\operatorname{suf}_k(p_i)=\\operatorname{pre}_k(p_j)\\},\n$$\n\nwhere $\\operatorname{suf}_k$ and $\\operatorname{pre}_k$ denote the suffix and prefix of length $k$. Suppose each consecutive pair is compatible, meaning that for every $i$,\n\n$$\nB_{ii}=B_{i+1,i+1},\\qquad B_{i,i+1}=B_{i+1,i}.\n$$\n\nDoes it follow that for every nonnegative integer $L$ there exists a bijection $\\Phi_L:A^L\\to A^L$ such that for every host word $w\\in A^L$, every pattern index $i$ and every starting position $s\\ge 0$,\n\n$$\np_i\\text{ occurs in }w\\text{ at }s\\quad\\Longleftrightarrow\\quad p_{i+1}\\text{ occurs in }\\Phi_L(w)\\text{ at }s?\n$$\n\nAn occurrence at $s$ means $m>0$, $s+m\\le L$ and $w_{s+t}=(p_i)_t$ for all integers $0\\le t<m$, with positions numbered from zero. Thus the occurrence records are rotated exactly, preserving absences as well as presences.",
+      "title": "Naimi’s cyclic replacement question for consecutively compatible words"
+    },
+    "zh": {
+      "contribution": "在每个宿主长度上固定一个双射，把每个模式词标签的出现原地送往后继标签，并用反向蕴含排除额外出现。",
+      "credit": "Ramin Naimi 在《Swapping Compatible Words》arXiv:2610.31967v2 第 8 节提出此问。TrureTuring 的固定声明 NaimiCyclicWordReplacement.result 给出完整否证。",
+      "motivation": "两个模式词在适当边界条件下可以作精确同位置交换。Naimi 询问相邻词对的相容性能否保证整个循环上的同位置替换。",
+      "statement": "设 $A$ 是有限字母表，$n\\ge 3$。取带标号的词序列 $p_0,\\ldots,p_{n-1}$，其中各词均为 $A$ 上长度为 $m\\ge 0$ 的词。模式词下标按模 $n$ 计算，因此 $p_n=p_0$。对 $i,j\\in\\{0,\\ldots,n-1\\}$，定义有向边界长度集合\n\n$$\nB_{ij}=\\{k\\in\\{0,\\ldots,m\\}:\\operatorname{suf}_k(p_i)=\\operatorname{pre}_k(p_j)\\},\n$$\n\n其中 $\\operatorname{suf}_k$ 与 $\\operatorname{pre}_k$ 分别表示长度为 $k$ 的后缀和前缀。假定每一对相邻词均相容，即对每个 $i$，\n\n$$\nB_{ii}=B_{i+1,i+1},\\qquad B_{i,i+1}=B_{i+1,i}.\n$$\n\n是否由此推出，对每个非负整数 $L$，存在双射 $\\Phi_L:A^L\\to A^L$，使得对任意宿主词 $w\\in A^L$、任意模式词下标 $i$ 及任意起始位置 $s\\ge 0$，\n\n$$\np_i\\text{ 在 }w\\text{ 的位置 }s\\text{ 出现}\\quad\\Longleftrightarrow\\quad p_{i+1}\\text{ 在 }\\Phi_L(w)\\text{ 的位置 }s\\text{ 出现}?\n$$\n\n这里的出现是指 $m>0$、$s+m\\le L$，且对所有整数 $0\\le t<m$ 均有 $w_{s+t}=(p_i)_t$。位置从零开始编号。双射须恰好循环替换各标号的出现记录，同时保留原来不存在相应模式词的各个位置。",
+      "title": "Naimi 关于相邻相容词的循环替换问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084024-CD04-NaimiCyclicCompatibleWordReplacement",
+  "review_scope": {
+    "boundary_cases": "Border lengths include zero and the full pattern length. The last label maps to zero. Empty patterns have no positional occurrences, and empty hosts and out-of-bounds starts follow the same rule.",
+    "correspondence": {
+      "conclusion": "For each length there is one bijection of its host space that advances every pattern label at precisely its original starts and preserves absence.",
+      "correspondence": "The Lean declarations nextIndex, borderLength, adjacentCompatible and occursAt give the displayed formula semantics, and the final quantifier order fixes one equivalence for each length.",
+      "definitions": "Finite words use finite coordinate sets. Directed borders are suffix-to-prefix matches. Similarity and border commutation are equality of the respective length sets.",
+      "hypotheses": "There are at least three labels, every cyclic neighbor pair is compatible and all labels share a common pattern length determined by equal self-border maxima.",
+      "reviewer": "site-review-gIRCZz0iHxRWTArL1iG0FUTJ-Cyj7_TNeCw-_QQeFL0",
+      "scope": "The positive target is the consecutive-pair question of §8 in the cited version, with general finite linear hosts and no distinctness requirement on the labels’ words.",
+      "source_statement": "The opening paragraph of §8 asks whether consecutive compatible pairs suffice for a cyclic exact replacement in every finite linear host. Section 2.3 gives the exact positional convention."
+    },
+    "dependencies": "The definitions use Mathlib finite indices, ordered lists and equivalences. The paper anchors are §§2.1, 2.3 and 8. The fixed upstream theorem is separate evidence for the negation.",
+    "domains": "Fin a represents finite alphabets, Fin n represents the cyclic labels, Fin m represents pattern positions and Fin L represents host positions. Starts range over natural numbers.",
+    "nonvacuity": "The registered upstream refutation provides four patterns of length three over a three-letter alphabet satisfying all cyclic edge conditions and two legal overlapping starts in a length-four host.",
+    "preparer": "site-publication-8a2f3b1c7e1102af8366e2124ef5f9c37229f9d5",
+    "reviewer": "site-review-gIRCZz0iHxRWTArL1iG0FUTJ-Cyj7_TNeCw-_QQeFL0",
+    "source_sha256": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2",
+    "target_digest": "b9523f7805f4b3a22c4d5aa9dffa0027b1134c0e378ca2955e2b17b1d4091c13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ramin Naimi"
+    ],
+    "locator": "§8, p. 33, opening paragraph, the question using compatible consecutive pairs. §2.1, p. 2, defines words, borders, compatibility and occurrences. §2.3, p. 5, defines an exact same-position swap.",
+    "path": "README.md",
+    "prior_credit": "Naimi poses this question in §8 of the fixed paper version. TrureTuring’s NaimiCyclicWordReplacement.result at the cited commit gives a complete refutation of the consecutive-pair proposal.",
+    "revision": "8a2f3b1c7e1102af8366e2124ef5f9c37229f9d5",
+    "sha256": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2"
+  },
+  "source_digest": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2",
+  "sources": {
+    "README.md": {
+      "sha256": "dcf1b5e024e5a093ffe21b578d81a6743fcc080b7d9af933d50ff2ba4c8812e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def nextIndex {n : Nat} (i : Fin n) : Fin n :=\n  ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\nprivate def borderLength {a m : Nat} (p q : Fin m → Fin a) (k : Fin (m + 1)) : Prop :=\n  (List.ofFn p).drop (m - k.val) = (List.ofFn q).take k.val\n\nprivate def adjacentCompatible {a n m : Nat} (p : Fin n → Fin m → Fin a) : Prop :=\n  ∀ (i : Fin n) (k : Fin (m + 1)),\n    (borderLength (p i) (p i) k ↔ borderLength (p (nextIndex i)) (p (nextIndex i)) k) ∧\n    (borderLength (p i) (p (nextIndex i)) k ↔ borderLength (p (nextIndex i)) (p i) k)\n\nprivate def occursAt {a m L : Nat} (w : Fin L → Fin a) (p : Fin m → Fin a)\n    (start : Nat) : Prop :=\n  0 < m ∧ ∃ bound : start + m ≤ L, ∀ j : Fin m,\n    w ⟨start + j.val, Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt start) bound⟩ = p j\n\n/-- Every adjacent-compatible cycle admits a bijection that rotates all labeled\noccurrences at their original starts in finite linear hosts. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a n m : Nat), 3 ≤ n → ∀ p : Fin n → Fin m → Fin a, adjacentCompatible p →\n    ∀ L : Nat, ∃ Φ : (Fin L → Fin a) ≃ (Fin L → Fin a),\n      ∀ (w : Fin L → Fin a) (i : Fin n) (start : Nat),\n        occursAt w (p i) start ↔ occursAt (Φ w) (p (nextIndex i)) start\n",
+    "state": "preparing",
+    "target_digest": "b9523f7805f4b3a22c4d5aa9dffa0027b1134c0e378ca2955e2b17b1d4091c13"
+  },
+  "target_id": "proposition"
+}
